@@ -1,0 +1,8 @@
+# Dependency (folder berat)
+node_modules/
+
+# Environment Variables (Rahasia - JANGAN diupload)
+.env
+
+# Prisma (Hanya hapus yang tidak perlu)
+/prisma/migrations

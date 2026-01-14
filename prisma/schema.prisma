@@ -1,0 +1,31 @@
+// =======================================
+// PRISMA SCHEMA - SQLITE
+// =======================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// =======================================
+// USER MODEL (REFERRAL + CERTIFICATE)
+// =======================================
+
+model User {
+  id           Int      @id @default(autoincrement())
+  nama         String
+  email        String   @unique
+  password     String
+  kodeReferral String   @unique
+  noSertifikat String   @unique
+
+  // referral system
+  pengajakId   Int?
+  pengajak     User?    @relation("UserReferral", fields: [pengajakId], references: [id])
+  yangDiajak   User[]   @relation("UserReferral")
+  createdAt    DateTime @default(now())
+}
